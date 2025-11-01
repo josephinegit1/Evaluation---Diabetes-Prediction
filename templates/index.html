@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <style>
+        body { font-family: Arial; background: #f8f9fa; margin: 40px; }
+        .container { width: 400px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        input, button { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        h2 { text-align: center; }
+        .result { font-weight: bold; text-align: center; color: green; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Diabetes Prediction App</h2>
+        <form action="/predict" method="post">
+            <input type="number" step="any" name="Pregnancies" placeholder="Pregnancies" required>
+            <input type="number" step="any" name="Glucose" placeholder="Glucose" required>
+            <input type="number" step="any" name="BloodPressure" placeholder="Blood Pressure" required>
+            <input type="number" step="any" name="SkinThickness" placeholder="Skin Thickness" required>
+            <input type="number" step="any" name="Insulin" placeholder="Insulin" required>
+            <input type="number" step="any" name="BMI" placeholder="BMI" required>
+            <input type="number" step="any" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+            <input type="number" step="any" name="Age" placeholder="Age" required>
+            <button type="submit">Predict</button>
+        </form>
+        {% if prediction_text %}
+        <p class="result">{{ prediction_text }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
